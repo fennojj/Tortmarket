@@ -1,0 +1,82 @@
+[
+  {
+    "id": "api-demo",
+    "day": 0,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "This post was scheduled by a script, not by me opening the app.\n\nThe script calls Blotato's API: one request, one account ID, one publish time.\n\nIf you already write code, that's the feature to look at.\n\nAffiliate link, I earn a commission: {link}"
+  },
+  {
+    "id": "trial-gotcha",
+    "day": 1,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "Before you try Blotato: the 7-day trial needs a card, and generating an API key ends the trial and starts billing.\n\nSo test the dashboard first and touch the API last.\n\nAffiliate link, I earn a commission: {link}"
+  },
+  {
+    "id": "who-not",
+    "day": 2,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "You probably don't need Blotato if you post to one platform twice a week. The native scheduler is free.\n\nIt starts to make sense when you repost the same idea across 3+ accounts.\n\nAffiliate link, I earn a commission: {link}"
+  },
+  {
+    "id": "build-public",
+    "day": 4,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "I'm building Tortmarket: a play-money prediction market for legal outcomes.\n\nYou forecast verdicts and climb a leaderboard. No real money.\n\nWhat kind of case would you want to forecast first?"
+  },
+  {
+    "id": "nested-bug",
+    "day": 5,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "A scheduling bug worth knowing: in Blotato's API, scheduledTime goes at the top level of the JSON.\n\nPut it inside \"post\" and it's ignored. Your draft goes live immediately.\n\nAffiliate link, I earn a commission: {link}"
+  },
+  {
+    "id": "approval",
+    "day": 7,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "My rule for automated posting: the machine can schedule, but a person approves the exact words.\n\nIf the text changes after approval, it doesn't go out.\n\nWhere do you draw that line?"
+  },
+  {
+    "id": "math",
+    "day": 8,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "Quick test for any $29/month tool: what's your hour worth?\n\nAt $58/hour, it has to save you 30 minutes a month. If it can't, skip it.\n\nBlotato's Starter plan is $29. Run your own numbers.\n\nAffiliate link, I earn a commission: {link}"
+  },
+  {
+    "id": "offer-help",
+    "day": 10,
+    "platforms": [
+      "twitter",
+      "threads",
+      "linkedin"
+    ],
+    "text": "Stuck getting one post onto several platforms with Blotato's API?\n\nReply with the error message (never your API key) and I'll help you read it.\n\nAffiliate link, I earn a commission: {link}"
+  }
+]

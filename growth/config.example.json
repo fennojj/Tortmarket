@@ -1,0 +1,9 @@
+{
+  "affiliate_link": "https://YOUR-LINK-FROM-blotato.tolt.io",
+  "post_hour_utc": 15,
+  "accounts": {
+    "twitter": "ACCOUNT_ID",
+    "threads": "ACCOUNT_ID",
+    "linkedin": "ACCOUNT_ID"
+  }
+}

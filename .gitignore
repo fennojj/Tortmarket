@@ -11,3 +11,8 @@ bun.lockb
 # IDEs
 .idea/
 .vscode/
+# Blotato autopilot (personal link, account ids, history)
+growth/config.json
+growth/state.json
+growth/state.json.tmp
+__pycache__/
