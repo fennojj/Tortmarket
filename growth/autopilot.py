@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 API = "https://backend.blotato.com/v2"
 LIMITS = {"twitter": 280, "threads": 500, "linkedin": 3000}
-DISCLOSURE = re.compile(r"affiliate link|#ad\b", re.I)
+DISCLOSURE = re.compile(r"affiliate links?\b|#ad\b", re.I)
 
 
 def load(name, default=None):
@@ -56,6 +56,9 @@ def render(cfg):
     link = cfg["affiliate_link"]
     if not link.startswith("https://") or "YOUR" in link:
         sys.exit("Set affiliate_link in config.json (from https://blotato.tolt.io).")
+    page = cfg["landing_page"]
+    if not page.startswith("https://"):
+        sys.exit("Set landing_page in config.json.")
     out, errors, seen = [], [], set()
     for post in load("posts.json"):
         if post["id"] in seen:
@@ -64,8 +67,8 @@ def render(cfg):
         for platform in post["platforms"]:
             if platform not in cfg["accounts"]:
                 continue
-            text = post["text"].replace("{link}", link)
-            if link in text and not DISCLOSURE.search(text):
+            text = post["text"].replace("{link}", link).replace("{page}", page)
+            if (link in text or page in text) and not DISCLOSURE.search(text):
                 errors.append(f"{post['id']}: link without affiliate disclosure")
             if length(text, platform) > LIMITS[platform]:
                 errors.append(f"{post['id']}: too long for {platform}")
@@ -118,7 +121,7 @@ def run(cfg, state, start, live):
 
 def forecast(n, price=29):
     monthly = n * price * 0.5
-    print(f"{n} active Starter customers (${price}/mo): ${monthly:,.2f}/mo, "
+    print(f"{n} active Solo customers (${price}/mo): ${monthly:,.2f}/mo, "
           f"${monthly * 12:,.2f} over 12 months if none cancel.")
 
 

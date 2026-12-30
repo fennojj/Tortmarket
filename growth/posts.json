@@ -17,7 +17,7 @@
       "threads",
       "linkedin"
     ],
-    "text": "Before you try Blotato: the 7-day trial needs a card, and generating an API key ends the trial and starts billing.\n\nSo test the dashboard first and touch the API last.\n\nAffiliate link, I earn a commission: {link}"
+    "text": "Before you try Blotato: the 7-day trial needs a card, and generating an API key ends the trial and starts billing.\n\nSo test the dashboard first and touch the API last.\n\nMy guide (has affiliate links, I earn a commission): {page}"
   },
   {
     "id": "who-not",
@@ -27,7 +27,7 @@
       "threads",
       "linkedin"
     ],
-    "text": "You probably don't need Blotato if you post to one platform twice a week. The native scheduler is free.\n\nIt starts to make sense when you repost the same idea across 3+ accounts.\n\nAffiliate link, I earn a commission: {link}"
+    "text": "You probably don't need Blotato if you post to one platform twice a week. The native scheduler is free.\n\nIt starts to make sense when you repost the same idea across 3+ accounts.\n\nMy guide (has affiliate links, I earn a commission): {page}"
   },
   {
     "id": "build-public",
@@ -57,7 +57,7 @@
       "threads",
       "linkedin"
     ],
-    "text": "My rule for automated posting: the machine can schedule, but a person approves the exact words.\n\nIf the text changes after approval, it doesn't go out.\n\nWhere do you draw that line?"
+    "text": "My rule for automated posting: the machine can schedule, but a person approves the exact words.\n\nHere's a free 7-day content checklist built around that.\n\nHas affiliate links, I earn a commission: {page}"
   },
   {
     "id": "math",
@@ -67,7 +67,7 @@
       "threads",
       "linkedin"
     ],
-    "text": "Quick test for any $29/month tool: what's your hour worth?\n\nAt $58/hour, it has to save you 30 minutes a month. If it can't, skip it.\n\nBlotato's Starter plan is $29. Run your own numbers.\n\nAffiliate link, I earn a commission: {link}"
+    "text": "Quick test for any $29/month tool: what's your hour worth?\n\nAt $58/hour, it has to save you 30 minutes a month. If it can't, skip it.\n\nBlotato's Solo plan is $29.\n\nMy guide (has affiliate links, I earn a commission): {page}"
   },
   {
     "id": "offer-help",
