@@ -1,7 +1,6 @@
 # Landing page fixes: paste into Lovable
 
-Replaces the earlier version. First create a fixed $500 USD payment link in your own PayPal
-business account, and put it where the prompt says PASTE_PAYPAL_LINK_HERE.
+Final version, with the PayPal link included. Replaces all earlier versions.
 Paste everything below the line, check the preview, submit a test request, then publish.
 
 ---
@@ -21,14 +20,14 @@ SETUP OFFER
    - Claude connected to Blotato through MCP
    - Your first 7-day content plan drafted for your approval
    - Instagram/Facebook keyword DM replies set up for your approval
-5. Under the checklist, add in small text: "Requires a paid Blotato Team ($97/mo) or Agency ($197/mo) plan, billed separately by Blotato. Setup starts once your plan is active and your $500 payment is received."
+5. Under the checklist, add in small text: "Requires a paid Blotato Team ($97/mo) or Agency ($197/mo) plan, billed separately by Blotato, and your own Claude account. Setup starts once your plan is active and your $500 payment is received."
 6. Form submit button: "Request My $500 Setup". Keep "Join the Waitlist" for the waitlist state.
 7. Team and Agency plan badges: both become "ADD SETUP FOR $500". Remove the "Popular" label from the Team plan.
 8. Anywhere else on the page or in form messages that says "our team" or "we'll email you", use "I" / "I'll email you".
 
 PAYPAL
 9. On the success screen for applicants who got a spot (status "spot" only, never "waitlist"), replace the message with: "Your request is in. Two steps to start: pay the $500 setup fee, and start your Blotato Team or Agency plan. I'll email you once both are done."
-10. On that screen, make the main button "Pay $500 with PayPal", linking to PASTE_PAYPAL_LINK_HERE, opening in a new tab with rel="noopener". Keep the existing Blotato link as the second button. Do not build a card form or store any payment details.
+10. On that screen, make the main button "Pay $500 with PayPal", linking to https://www.paypal.com/ncp/payment/XJHVBKF6Y8U62 , opening in a new tab with rel="noopener". Keep the existing Blotato link as the second button. Do not build a card form or store any payment details.
 11. In the privacy policy, add PayPal to the list of services with their own privacy practices, and add: "Payments are handled by PayPal. This site does not receive or store your card details."
 
 LAYOUT, LINKS AND METADATA
