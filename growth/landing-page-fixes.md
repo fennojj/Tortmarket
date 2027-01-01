@@ -21,6 +21,7 @@ SETUP OFFER
    - Your first 7-day content plan drafted for your approval
    - Instagram/Facebook keyword DM replies set up for your approval
 5. Under the checklist, add in small text: "Requires a paid Blotato Team ($97/mo) or Agency ($197/mo) plan, billed separately by Blotato, and your own Claude account. Setup starts once your plan is active and your $500 payment is received."
+   Below that, add: "Working-system guarantee: I test your workflow on your account and confirm it runs cleanly, or I fix it free until it does. No revenue or view guarantees. The $500 is non-refundable once setup work begins."
 6. Form submit button: "Request My $500 Setup". Keep "Join the Waitlist" for the waitlist state.
 7. Team and Agency plan badges: both become "ADD SETUP FOR $500". Remove the "Popular" label from the Team plan.
 8. Anywhere else on the page or in form messages that says "our team" or "we'll email you", use "I" / "I'll email you".
