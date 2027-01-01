@@ -65,7 +65,7 @@ def check(plan, now=None):
             if key in seen:
                 errors.append(f"{who}: same time as {seen[key]}")
             seen[key] = who
-    asks = [p for p in posts if re.search(r"\bcomment\s+[\"'“‘]?[A-Z]{2,}\b", p.get("text", ""))]
+    asks = [p for p in posts if re.search(r"\b(?:[Cc]omment|COMMENT)\s+[\"'“‘]?[A-Z]{2,}\b", p.get("text", ""))]
     if dm:
         k = dm.get("keyword", "")
         if not re.fullmatch(r"\w{2,20}", k):
