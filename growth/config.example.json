@@ -6,5 +6,6 @@
     "twitter": "ACCOUNT_ID",
     "threads": "ACCOUNT_ID",
     "linkedin": "ACCOUNT_ID"
-  }
+  },
+  "image_base": "https://raw.githubusercontent.com/fennojj/Tortmarket/f0c2ab834f0034e8f946b11159c0d0dca14a2e17/growth"
 }
