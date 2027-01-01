@@ -26,11 +26,10 @@ const cards = {
   },
   "scheduledTime": <b>"…"</b>
 }</div><p class="cap">A script sends it. Blotato publishes it.</p>`, L, A],
-'trial-gotcha': ['Touch the<br><b>API last.</b>', `<div class="cap">Blotato’s 7-day trial, dashboard only</div>
-<div class="row" style="gap:14px">${[1,2,3,4,5,6,7].map(n => day(n, on)).join('')}</div>
-<div class="cap" style="margin-top:44px">The same trial, with an API key made on day 3</div>
-<div class="row" style="gap:14px">${day(1,on)}${day(2,on)}${day(3,'background:var(--red);color:var(--ink)')}${[4,5,6,7].map(n => day(n, off)).join('')}</div>
-<p class="cap r">Trial ends. Billing starts.</p>`, L, A],
+'trial-gotcha': ['Five posts<br><b>to find out.</b>', `<div class="cap">What Blotato’s 7-day trial lets you publish</div>
+<div class="row" style="gap:18px">${[1,2,3,4,5].map(n => day(n, on + ';height:210px;font-size:80px')).join('')}</div>
+<div class="box" style="margin-top:40px"><p class="cap"><span class="g">Included:</span> API access</p><p class="cap" style="margin-top:18px"><span class="r">Required:</span> a card at signup</p></div>
+<p class="cap">Decide before day 7. After that, billing starts.</p>`, L, A],
 'who-not': ['You might<br><b>not need it.</b>', `<div class="box row" style="gap:44px"><svg width="300" height="190"><circle cx="50" cy="95" r="34" fill="#fff"/><path d="M96 95H206" stroke="#fff" stroke-width="6"/><circle cx="250" cy="95" r="34" fill="none" stroke="#fff" stroke-width="6"/></svg><div><p style="font:700 50px SG">One platform</p><p class="cap m" style="margin-top:10px">Use its own scheduler. It’s free.</p></div></div>
 <div class="box row" style="gap:44px;border-color:var(--g)"><svg width="300" height="330" style="color:oklch(69.6% .17 162.48)"><g stroke="currentColor" stroke-width="6" fill="none"><path d="M96 165H206M88 140C140 110 150 50 206 50M88 190C140 220 150 280 206 280"/><circle cx="250" cy="50" r="34"/><circle cx="250" cy="165" r="34"/><circle cx="250" cy="280" r="34"/></g><circle cx="50" cy="165" r="34" fill="currentColor"/></svg><div><p style="font:700 50px SG">Three or more</p><p class="cap m" style="margin-top:10px">Now a cross-posting tool can earn its price.</p></div></div>`, L, A],
 'build-public': ['Call the<br><b>verdict.</b>', `<div class="box" style="padding:56px 54px"><p class="cap m">Example question</p><p style="font:700 58px/1.15 SG;margin-top:16px;letter-spacing:-.02em">Will the jury find for the plaintiff?</p>

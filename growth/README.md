@@ -3,7 +3,8 @@
 Review once, then the whole campaign is queued on Blotato's servers. Nothing needs to stay running.
 
 1. `cp config.example.json config.json`, then check the affiliate link and landing page in it
-2. `export BLOTATO_API_KEY=...` (generating a key reportedly ends the free trial and starts billing)
+2. `export BLOTATO_API_KEY=...` (the 7-day trial now includes API access, but caps you at 5 published and 5 queued
+   posts; the full campaign is 8 posts per platform, so it needs a paid plan)
 3. `python3 autopilot.py accounts`, then copy the IDs into `config.json`; delete platforms you don't use
 4. `python3 autopilot.py preview`, edit `posts.json` until every line is true for you
 5. `python3 autopilot.py approve all`
