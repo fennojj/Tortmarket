@@ -10,7 +10,10 @@ Review once, then the whole campaign is queued on Blotato's servers. Nothing nee
 6. `python3 autopilot.py run --start YYYY-MM-DD` (dry run), then again with `--live`
 7. `python3 autopilot.py status`
 
-Editing a post cancels its approval. Links without an affiliate disclosure are refused.
+Each post has a still image in `images/`. Editing a post's text or image cancels its approval.
+To change images, edit `art/render.js`, run `node art/render.js`, commit, push, and set
+`image_base` in `config.json` to the new commit (Blotato fetches images from that public URL).
+ Links without an affiliate disclosure are refused.
 Submitted posts are never sent twice; cancel queued ones in Blotato's calendar.
 
 The API format came from search summaries of Blotato's docs. Schedule one post first

@@ -3,7 +3,7 @@
 
   python3 autopilot.py accounts                 list connected account ids
   python3 autopilot.py preview                  validate and print every post
-  python3 autopilot.py approve all | ID [ID..]  approve the exact text shown by preview
+  python3 autopilot.py approve all | ID [ID..]  approve the exact text and image shown by preview
   python3 autopilot.py run --start YYYY-MM-DD   dry run; add --live to schedule
   python3 autopilot.py status                   check submitted posts
   python3 autopilot.py forecast N               commission estimate for N customers
@@ -64,6 +64,10 @@ def render(cfg):
         if post["id"] in seen:
             errors.append(f"duplicate id {post['id']}")
         seen.add(post["id"])
+        image = HERE / post["image"]
+        if not image.is_file():
+            errors.append(f"{post['id']}: missing {post['image']}")
+            continue
         for platform in post["platforms"]:
             if platform not in cfg["accounts"]:
                 continue
@@ -72,15 +76,31 @@ def render(cfg):
                 errors.append(f"{post['id']}: link without affiliate disclosure")
             if length(text, platform) > LIMITS[platform]:
                 errors.append(f"{post['id']}: too long for {platform}")
-            out.append((post, platform, text, hashlib.sha256(text.encode()).hexdigest()))
+            out.append((post, platform, text, hashlib.sha256(text.encode() + image.read_bytes()).hexdigest()))
     if errors:
         sys.exit("\n".join(errors))
     return out
 
 
-def payload(cfg, platform, text, when):
+def image_url(cfg, post):
+    return cfg["image_base"].rstrip("/") + "/" + post["image"]
+
+
+def check_image(cfg, post):
+    """The public image must be byte-for-byte the one that was approved."""
+    url = image_url(cfg, post)
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            same = r.read() == (HERE / post["image"]).read_bytes()
+    except OSError as e:
+        sys.exit(f"Cannot fetch {url}: {e}. Nothing sent for {post['id']}.")
+    if not same:
+        sys.exit(f"{url} differs from the local image. Commit, push and update image_base.")
+
+
+def payload(cfg, post, platform, text, when):
     return {"post": {"accountId": str(cfg["accounts"][platform]),
-                     "content": {"text": text, "mediaUrls": [], "platform": platform},
+                     "content": {"text": text, "mediaUrls": [image_url(cfg, post)], "platform": platform},
                      "target": {"targetType": platform}},
             # Must be top level: nested inside "post" it is ignored and publishes at once.
             "scheduledTime": when.isoformat().replace("+00:00", "Z")}
@@ -101,11 +121,12 @@ def run(cfg, state, start, live):
         print("SCHEDULE" if live else "would schedule", key, when.isoformat())
         if not live:
             continue
+        check_image(cfg, post)
         # Record first: a crash or timeout must never cause a double post.
         state["sent"][key] = {"when": when.isoformat(), "id": None}
         save_state(state)
         try:
-            state["sent"][key]["id"] = api("POST", "/posts", payload(cfg, platform, text, when)).get("postSubmissionId")
+            state["sent"][key]["id"] = api("POST", "/posts", payload(cfg, post, platform, text, when)).get("postSubmissionId")
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:500]
             if e.code < 500:  # definitely rejected, so safe to retry later
@@ -153,7 +174,7 @@ def main():
     if a.cmd == "preview":
         for i, (p, t, d) in posts.items():
             ok = "approved" if state["approved"].get(i) == d else "NOT APPROVED"
-            print(f"--- {i} | day {p['day']} | {', '.join(p['platforms'])} | {ok}\n{t}\n")
+            print(f"--- {i} | day {p['day']} | {', '.join(p['platforms'])} | {ok}\n[{p['image']}]\n{t}\n")
         return
     ids = list(posts) if a.ids == ["all"] else a.ids
     if bad := [i for i in ids if i not in posts]:

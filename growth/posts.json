@@ -7,6 +7,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/api-demo.png",
     "text": "This post was scheduled by a script, not by me opening the app.\n\nThe script calls Blotato's API: one request, one account ID, one publish time.\n\nIf you already write code, that's the feature to look at.\n\nAffiliate link, I earn a commission: {link}"
   },
   {
@@ -17,6 +18,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/trial-gotcha.png",
     "text": "Before you try Blotato: the 7-day trial needs a card, and generating an API key ends the trial and starts billing.\n\nSo test the dashboard first and touch the API last.\n\nMy guide (has affiliate links, I earn a commission): {page}"
   },
   {
@@ -27,6 +29,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/who-not.png",
     "text": "You probably don't need Blotato if you post to one platform twice a week. The native scheduler is free.\n\nIt starts to make sense when you repost the same idea across 3+ accounts.\n\nMy guide (has affiliate links, I earn a commission): {page}"
   },
   {
@@ -37,6 +40,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/build-public.png",
     "text": "I'm building Tortmarket: a play-money prediction market for legal outcomes.\n\nYou forecast verdicts and climb a leaderboard. No real money.\n\nWhat kind of case would you want to forecast first?"
   },
   {
@@ -47,6 +51,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/nested-bug.png",
     "text": "A scheduling bug worth knowing: in Blotato's API, scheduledTime goes at the top level of the JSON.\n\nPut it inside \"post\" and it's ignored. Your draft goes live immediately.\n\nAffiliate link, I earn a commission: {link}"
   },
   {
@@ -57,6 +62,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/approval.png",
     "text": "My rule for automated posting: the machine can schedule, but a person approves the exact words.\n\nHere's a free 7-day content checklist built around that.\n\nHas affiliate links, I earn a commission: {page}"
   },
   {
@@ -67,6 +73,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/math.png",
     "text": "Quick test for any $29/month tool: what's your hour worth?\n\nAt $58/hour, it has to save you 30 minutes a month. If it can't, skip it.\n\nBlotato's Solo plan is $29.\n\nMy guide (has affiliate links, I earn a commission): {page}"
   },
   {
@@ -77,6 +84,7 @@
       "threads",
       "linkedin"
     ],
+    "image": "images/offer-help.png",
     "text": "Stuck getting one post onto several platforms with Blotato's API?\n\nReply with the error message (never your API key) and I'll help you read it.\n\nAffiliate link, I earn a commission: {link}"
   }
 ]
