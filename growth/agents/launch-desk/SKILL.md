@@ -18,6 +18,10 @@ Work from this folder's parent, `growth/agents`. Customer files go in `customers
 5. **Build.** `python3 launch-desk/scripts/build.py <slug>` writes the package, welcome email and checklist to `customers/<slug>/out/`.
 6. **Report to John.** Give the strongest draft, anything doubtful, what the customer must supply, and the files to send.
 
+## Several customers
+
+`build.py --all` rebuilds every package and `build.py --status` shows each customer's next step. Each customer gets their own intake, drafts and package; never reuse one customer's facts in another's. John still reads every draft. If more customers are waiting than he can review this week, tell him and suggest start dates instead of rushing.
+
 ## After delivery
 
 John tells you what happened. Update `out/checklist.md` from that; do not tick anything on assumption. Draft the day-7 check-in asking what worked and what was confusing. Ask for a testimonial only after they say they are happy, and use their words unedited with written permission.

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build a customer's Launch Guide package: python3 launch-desk/scripts/build.py <slug>"""
+"""Build Launch Guide packages.
+
+  python3 launch-desk/scripts/build.py <slug>     one customer
+  python3 launch-desk/scripts/build.py --all      every customer that has an intake.json
+  python3 launch-desk/scripts/build.py --status   progress and next step for everyone
+"""
 import json, re, sys, zipfile
 from pathlib import Path
 
@@ -83,5 +88,32 @@ LawTegic Solutions Media
     print("Built", pkg.relative_to(ROOT), "+ welcome.md + checklist.md")
 
 
+def slugs():
+    return sorted(p.parent.name for p in (ROOT / "customers").glob("*/intake.json"))
+
+
+def build_all():
+    failed = []
+    for slug in slugs():
+        try:  # one bad intake must not stop the others
+            build(slug)
+        except (SystemExit, ValueError, AttributeError) as e:
+            failed.append(slug)
+            print(f"FAILED {slug}: {e}")
+    print(f"{len(slugs()) - len(failed)} built, {len(failed)} failed")
+    sys.exit(bool(failed))
+
+
+def status():
+    for slug in slugs():
+        f = ROOT / "customers" / slug / "out" / "checklist.md"
+        steps = re.findall(r"^- \[(.)\] (.+)$", f.read_text(), re.M) if f.exists() else []
+        todo = [t for mark, t in steps if mark == " "]
+        next_step = "build the package" if not steps else todo[0] if todo else "complete"
+        print(f"{slug:28} {len(steps) - len(todo):2}/{len(steps) or 12}  next: {next_step}")
+
+
 if __name__ == "__main__":
-    build(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    {"--all": build_all, "--status": status}.get(sys.argv[1], lambda: build(sys.argv[1]))()
