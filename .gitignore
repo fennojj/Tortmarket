@@ -16,3 +16,6 @@ growth/config.json
 growth/state.json
 growth/state.json.tmp
 __pycache__/
+
+# Customer details and packages: this repository is public
+growth/agents/customers/
