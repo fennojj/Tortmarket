@@ -27,7 +27,7 @@ SETUP OFFER
 
 PAYPAL
 9. On the success screen for applicants who got a spot (status "spot" only, never "waitlist"), replace the message with: "Your request is in. Two steps to start: pay the $500 setup fee, and start your Blotato Team or Agency plan. I'll email you once both are done."
-10. On that screen, make the main button "Pay $500 with PayPal", linking to https://www.paypal.com/ncp/payment/XJHVBKF6Y8U62 , opening in a new tab with rel="noopener". Keep the existing Blotato link as the second button. Do not build a card form or store any payment details.
+10. On that screen, make the main button "Pay $500 with PayPal", linking to https://www.paypal.com/ncp/payment/XJHVBKF6Y8U62 , opening in a new tab with rel="noopener". Keep the existing Blotato link as the second button. Under the button, add in small text: "PayPal will show the seller as Pro Bono Legal, LLC aka LawTegic Solutions Media." Do not build a card form or store any payment details.
 11. In the privacy policy, add PayPal to the list of services with their own privacy practices, and add: "Payments are handled by PayPal. This site does not receive or store your card details."
 
 LAYOUT, LINKS AND METADATA
